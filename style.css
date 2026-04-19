@@ -1,0 +1,115 @@
+body {
+
+    margin:0;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(135deg, #141e30, #243b55);
+
+    color: white;
+
+}
+
+/* HOME */
+
+.home {
+
+    height: 100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.home h1 {
+
+    font-size: 80px;
+
+    letter-spacing:2px;
+
+}
+
+.home p {
+
+    font-size: 22px;
+
+    margin-bottom: 40px;
+
+    opacity: 0.8;
+
+}
+
+/* BUTTON */
+
+button {
+
+    padding:15px 45px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+button:hover {
+
+    background:white;
+
+    color:black;
+
+}
+
+/* FORM */
+
+.form {
+
+    padding:40px;
+
+    text-align:center;
+
+}
+
+input, select {
+
+    display:block;
+
+    margin:12px auto;
+
+    padding:12px;
+
+    width:260px;
+
+    border-radius:8px;
+
+    border:none;
+
+    outline:none;
+
+}
+
+#result {
+
+    margin-top:25px;
+
+    font-size:18px;
+
+    line-height:1.6;
+
+}
