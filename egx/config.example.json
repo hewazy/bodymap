@@ -1,0 +1,12 @@
+{
+  "capital_egp": 100000,
+  "risk_per_trade_pct": 1.0,
+  "max_position_pct": 20,
+  "fee_pct": 0.15,
+  "history_range": "2y",
+  "min_value_traded_egp": 1000000,
+  "watchlist": ["COMI", "TMGH", "ETEL", "EFIH", "FWRY", "ABUK", "SWDY", "HRHO"],
+  "extra_tickers": [],
+  "holidays": [],
+  "news_days": 3
+}

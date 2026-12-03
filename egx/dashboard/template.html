@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة البورصة المصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#ffffff;--panel2:#f1f3f6;--ink:#141821;--ink2:#4b5463;--ink3:#7d8594;--line:#e3e6eb;
+  --up:#0f9d58;--down:#d93025;--accent:#1f5fd1;--accent2:#e8f0fe;--warn:#b26a00;--warnbg:#fff4e0;
+  --upbg:#e6f4ea;--downbg:#fce8e6;--s20:#e8a317;--s50:#1f5fd1;--s200:#8e44ad;--fan:#1f5fd1;--grid:#eef0f3;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1116;--panel:#161a21;--panel2:#1c212a;--ink:#e8ebf0;--ink2:#a9b1be;--ink3:#7b8494;--line:#262c36;
+  --up:#34c759;--down:#ff5a4f;--accent:#5b8cff;--accent2:#1b2540;--warn:#f0a83a;--warnbg:#2d2414;
+  --upbg:#13281b;--downbg:#2e1716;--s20:#f0b43a;--s50:#5b8cff;--s200:#c08bff;--fan:#5b8cff;--grid:#1f242d;
+  --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#0e1116;--panel:#161a21;--panel2:#1c212a;--ink:#e8ebf0;--ink2:#a9b1be;--ink3:#7b8494;--line:#262c36;
+  --up:#34c759;--down:#ff5a4f;--accent:#5b8cff;--accent2:#1b2540;--warn:#f0a83a;--warnbg:#2d2414;
+  --upbg:#13281b;--downbg:#2e1716;--s20:#f0b43a;--s50:#5b8cff;--s200:#c08bff;--fan:#5b8cff;--grid:#1f242d;--shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:14px;line-height:1.55}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.hmeta{color:var(--ink3);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hmeta b{color:var(--ink)}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--panel2)}.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{border:0;background:none;color:var(--ink2);font:inherit;font-weight:500;padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1320px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g21,.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.card h3 .sub{font-weight:400;color:var(--ink3);font-size:12px}
+.kpi .lab{color:var(--ink3);font-size:12.5px}.kpi .val{font-size:22px;font-weight:700;margin-top:2px}.kpi .sub{font-size:12.5px;color:var(--ink2)}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--ink3)}.warn{color:var(--warn)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--panel2);color:var(--ink2);margin:2px 0 2px 4px;white-space:nowrap}
+.pill.bull{background:var(--upbg);color:var(--up)}.pill.bear{background:var(--downbg);color:var(--down)}.pill.warn,.pill.watch{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--ink3);font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--panel)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel2)}
+.tscroll{overflow:auto;max-height:640px}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.li:last-child{border-bottom:0}.li:hover{background:var(--panel2)}
+.li .t{font-weight:600;width:58px}.li .n{flex:1;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;position:relative}
+.bar>i{position:absolute;top:0;bottom:0;border-radius:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input,select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+input[type=search]{min-width:200px}
+.chartbox{position:relative;width:100%}
+canvas{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:5;direction:rtl;min-width:150px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-left:5px;vertical-align:middle}
+.stockhead{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.stockhead .big{font-size:30px;font-weight:700}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 14px}.kv div:nth-child(odd){color:var(--ink3)}
+.note{font-size:12.5px;color:var(--ink3);margin-top:8px}
+.disclaimer{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.newsitem{padding:8px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}
+.newsitem .meta{font-size:12px;color:var(--ink3)}
+.empty{color:var(--ink3);padding:20px;text-align:center}
+.hidden{display:none!important}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:1px 6px;border-radius:6px;font-weight:600;font-size:12.5px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink3)}
+.calc .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.calc .row{grid-template-columns:repeat(2,minmax(0,1fr))}.stockhead .big{font-size:24px}}
+footer{max-width:1320px;margin:0 auto;padding:8px 16px 28px;color:var(--ink3);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand"><span class="dot"></span>منصة البورصة المصرية</div>
+    <div class="hmeta" id="hmeta"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="themeBtn" title="تبديل الوضع الفاتح/الداكن" aria-label="تبديل الوضع"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="market" class="on">السوق</button>
+    <button data-tab="scanner">الماسح</button>
+    <button data-tab="stock">تحليل سهم</button>
+    <button data-tab="portfolio">المحفظة</button>
+    <button data-tab="alerts">التنبيهات</button>
+    <button data-tab="news">الأخبار</button>
+  </nav>
+</header>
+<main>
+  <div class="disclaimer">تحليل فني وإحصائي لأغراض تعليمية، مش نصيحة استثمارية. الأسعار إغلاقات يومية من Yahoo Finance (مجانية وغير رسمية وممكن تتأخر)، و"النظرة الاحتمالية" محاكاة من تحركات السهم السابقة، مش توقع مضمون.</div>
+
+  <section id="tab-market">
+    <div class="grid g4" id="kpis"></div>
+    <div class="grid g21" style="margin-top:12px">
+      <div class="card"><h3>اتجاه السوق <span class="sub">مؤشر محسوب: أكبر 30 سهم سيولة بأوزان متساوية (مش EGX30 الرسمي)</span></h3>
+        <div class="chartbox" id="idxBox"><canvas id="idxChart" height="300"></canvas><div class="tip"></div></div>
+        <div class="legend"><span><i style="background:var(--s50)"></i>متوسط 50 يوم</span><span><i style="background:var(--s200)"></i>متوسط 200 يوم</span></div>
+      </div>
+      <div class="card"><h3>القطاعات <span class="sub">وسيط تغير اليوم · وسيط الشهر</span></h3><div id="sectors"></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><h3>الأعلى صعودًا</h3><div class="list" id="lGain"></div></div>
+      <div class="card"><h3>الأعلى هبوطًا</h3><div class="list" id="lLose"></div></div>
+      <div class="card"><h3>الأعلى قيمة تداول</h3><div class="list" id="lAct"></div></div>
+      <div class="card"><h3>أعلى تقييم فني</h3><div class="list" id="lScore"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>إشارات اليوم <span class="sub">أسهم سائلة طابقت قاعدة فنية، مع نتيجة نفس الإشارة تاريخيًا على نفس السهم</span></h3>
+      <div class="tscroll"><table id="hitsT"><thead><tr><th>السهم</th><th>الإشارة</th><th>السعر</th><th>اليوم</th><th>التقييم</th><th>تاريخيًا بعد 20 يوم</th><th>أي يوم عادي</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="tab-scanner" class="hidden">
+    <div class="card">
+      <div class="filters">
+        <input type="search" id="fq" placeholder="ابحث بالرمز أو الاسم">
+        <select id="fsec"><option value="">كل القطاعات</option></select>
+        <select id="fset"><option value="">كل الإشارات</option></select>
+        <select id="fscore"><option value="0">أي تقييم</option><option value="60">تقييم 60+</option><option value="75">تقييم 75+</option></select>
+        <label class="muted"><input type="checkbox" id="fliq" checked> السائلة فقط</label>
+        <label class="muted"><input type="checkbox" id="fwl"> قائمة المتابعة</label>
+        <span class="spacer"></span><span class="muted" id="fcount"></span>
+      </div>
+      <div class="tscroll"><table id="scanT"><thead><tr>
+        <th data-k="t">الرمز</th><th data-k="n">الشركة</th><th data-k="sec">القطاع</th><th data-k="p">السعر</th><th data-k="chg">اليوم %</th>
+        <th data-k="r1m">شهر %</th><th data-k="r3m">3 شهور %</th><th data-k="ytd">من أول السنة %</th><th data-k="rsi">RSI</th><th data-k="score">التقييم</th><th data-k="aval">متوسط التداول</th><th>الإشارات</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="tab-stock" class="hidden">
+    <div class="filters"><input type="search" id="sq" list="slist" placeholder="اكتب رمز أو اسم السهم"><datalist id="slist"></datalist>
+      <span class="spacer"></span>
+      <span class="muted">المدى:</span><button class="btn" data-rng="63">3 شهور</button><button class="btn" data-rng="126">6 شهور</button><button class="btn on" data-rng="260">سنة</button>
+    </div>
+    <div id="stockView"></div>
+  </section>
+
+  <section id="tab-portfolio" class="hidden"><div id="pfView"></div></section>
+  <section id="tab-alerts" class="hidden"><div id="alView"></div></section>
+  <section id="tab-news" class="hidden"><div id="newsView"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const D = /*__EGX_DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (x, d=2) => x==null||isNaN(x) ? "-" : Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg = (x, d=2) => x==null||isNaN(x) ? "-" : (x>0?"+":"")+fmt(x,d);
+const cls = x => x==null ? "muted" : x>0 ? "up" : x<0 ? "down" : "muted";
+const N = (x, d=2, signed=false) => `<span class="num ${signed?cls(x):""}">${signed?sg(x,d):fmt(x,d)}${signed&&x!=null?"%":""}</span>`;
+const NP = (x, d=1) => `<span class="num">${fmt(x,d)}${x==null?"":"%"}</span>`;
+const pd = p => p>=100?2:p>=10?2:3;
+const big = x => x==null?"-":x>=1e9?fmt(x/1e9,2)+" مليار":x>=1e6?fmt(x/1e6,1)+" مليون":fmt(x,0);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const scoreBg = s => s>=75?"var(--upbg)":s>=60?"var(--accent2)":s>=45?"var(--panel2)":s>=30?"var(--warnbg)":"var(--downbg)";
+const scoreFg = s => s>=75?"var(--up)":s>=60?"var(--accent)":s>=45?"var(--ink2)":s>=30?"var(--warn)":"var(--down)";
+const scoreHtml = s => `<span class="score" style="background:${scoreBg(s)};color:${scoreFg(s)}">${s}</span>`;
+const setupPill = k => { const s=D.setups[k]; return s?`<span class="pill ${s[1]}">${esc(s[0])}</span>`:""; };
+
+if (!D) { document.body.innerHTML = '<p style="padding:30px">مافيش بيانات. شغّل: python3 egx/egx.py dashboard</p>'; throw 0; }
+
+/* ---------- theme ---------- */
+(function(){ let t=null; try{t=localStorage.getItem("egx-theme")}catch(e){}
+  if(t) document.documentElement.dataset.theme=t;
+  $("#themeBtn").onclick=()=>{ const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const nt = dark?"light":"dark"; document.documentElement.dataset.theme=nt; try{localStorage.setItem("egx-theme",nt)}catch(e){} redrawAll(); };
+})();
+
+/* ---------- header ---------- */
+(function(){
+  const e = D.egx30;
+  $("#hmeta").innerHTML = (e?`<span>EGX30 <b class="num">${fmt(e.price,2)}</b> <span class="num ${cls(e.chg_pct)}">${sg(e.chg_pct)}%</span></span>`:"")
+    + `<span>بيانات إغلاق <b class="num">${esc(D.date)}</b></span><span>آخر تحديث <span class="num">${esc(D.built)}</span> القاهرة</span>`;
+  $("#foot").innerHTML = `${Object.keys(D.stocks).length} سهم · المصادر: Yahoo Finance (أسعار يومية)، Google News (أخبار). اتبنت بـ egx.py dashboard.`;
+})();
+
+/* ---------- tabs ---------- */
+let curTab="market";
+function showTab(t){ curTab=t; $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  $$("main>section").forEach(s=>s.classList.toggle("hidden", s.id!=="tab-"+t)); redrawAll(); try{history.replaceState(null,"","#"+t+(t==="stock"&&curStock?"/"+curStock:""))}catch(e){} }
+$$("#tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- chart engine (canvas, LTR time axis) ---------- */
+function rsiCalc(c,n=14){const o=Array(c.length).fill(null);if(c.length<=n)return o;let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}let ag=g/n,al=l/n;o[n]=al===0?100:100-100/(1+ag/al);for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];ag=(ag*(n-1)+Math.max(d,0))/n;al=(al*(n-1)+Math.max(-d,0))/n;o[i]=al===0?100:100-100/(1+ag/al)}return o}
+
+function drawChart(canvas, ch, opt={}){
+  const box=canvas.parentElement, tip=$(".tip",box);
+  const W=box.clientWidth, H=+canvas.getAttribute("height");
+  const dpr=window.devicePixelRatio||1; canvas.width=W*dpr; canvas.height=H*dpr; canvas.style.height=H+"px";
+  const g=canvas.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
+  const n0=Math.max(0,ch.c.length-(opt.range||ch.c.length));
+  const S=k=>ch[k]?ch[k].slice(n0):null;
+  const d=S("d"),o=S("o"),h=S("h"),l=S("l"),c=S("c"),v=S("v");
+  const rsiAll=rsiCalc(ch.c), rsi=rsiAll.slice(n0);
+  const bands=opt.bands||null, fut=bands?bands.length:0;
+  const n=c.length, padR=62, padL=8, padT=8;
+  const showRsi=opt.rsi!==false, showVol=opt.vol!==false;
+  const hP=H-(showRsi?78:0)-(showVol?52:0)-22, yV=padT+hP+4, hV=showVol?46:0, yR=yV+(showVol?52:0), hR=showRsi?70:0;
+  const plotW=W-padL-padR, slot=plotW/(n+fut+1), cw=Math.max(1,Math.min(9,slot*0.7));
+  const X=i=>padL+slot*(i+0.5);
+  let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<n;i++){ if(l[i]!=null){lo=Math.min(lo,l[i]);hi=Math.max(hi,h[i])} }
+  for(const k of ["s20","s50","s200"]) if(opt.mas!==false&&S(k)) for(const x of S(k)) if(x!=null){lo=Math.min(lo,x);hi=Math.max(hi,x)}
+  if(bands) for(const b of bands){lo=Math.min(lo,b.p5);hi=Math.max(hi,b.p95)}
+  const pad=(hi-lo)*0.06||1; lo-=pad; hi+=pad;
+  const Y=p=>padT+(hi-p)/(hi-lo)*hP;
+  const C={grid:css("--grid"),ink3:css("--ink3"),up:css("--up"),down:css("--down"),line:css("--line"),s20:css("--s20"),s50:css("--s50"),s200:css("--s200"),fan:css("--fan"),ink:css("--ink"),panel:css("--panel")};
+  g.clearRect(0,0,W,H); g.font="11px IBM Plex Sans Arabic, system-ui, sans-serif"; g.textBaseline="middle";
+  // grid + price axis
+  const ticks=5; g.strokeStyle=C.grid; g.fillStyle=C.ink3; g.lineWidth=1; g.textAlign="left";
+  for(let k=0;k<=ticks;k++){const p=lo+(hi-lo)*k/ticks,y=Y(p);g.beginPath();g.moveTo(padL,y);g.lineTo(W-padR,y);g.stroke();g.fillText(fmt(p,pd(p)),W-padR+6,y)}
+  // date axis
+  g.textAlign="center"; const step=Math.max(1,Math.round(n/6));
+  for(let i=0;i<n;i+=step){ if(X(i)>W-padR-30) break; if(X(i)<24) continue; g.fillText(d[i].slice(2).replace(/-/g,"/"),X(i),H-9)}
+  // levels
+  if(opt.levels){ g.setLineDash([4,4]); g.lineWidth=1;
+    for(const [arr,col] of [[opt.levels.support,C.up],[opt.levels.resistance,C.down]]) for(const p of arr||[]) if(p>lo&&p<hi){g.strokeStyle=col;g.globalAlpha=.55;g.beginPath();g.moveTo(padL,Y(p));g.lineTo(W-padR,Y(p));g.stroke();g.globalAlpha=1}
+    g.setLineDash([]); }
+  // forecast fan
+  if(bands){ const x0=X(n-1), last=c[n-1];
+    const poly=(a,b,alpha)=>{g.beginPath();g.moveTo(x0,Y(last));bands.forEach((q,k)=>g.lineTo(X(n+k),Y(q[a])));for(let k=bands.length-1;k>=0;k--)g.lineTo(X(n+k),Y(bands[k][b]));g.lineTo(x0,Y(last));g.closePath();g.fillStyle=C.fan;g.globalAlpha=alpha;g.fill();g.globalAlpha=1};
+    poly("p95","p5",.10); poly("p75","p25",.18);
+    g.strokeStyle=C.fan; g.setLineDash([5,4]); g.lineWidth=1.5; g.beginPath(); g.moveTo(x0,Y(last)); bands.forEach((q,k)=>g.lineTo(X(n+k),Y(q.p50))); g.stroke(); g.setLineDash([]);
+    g.fillStyle=C.ink3; g.textAlign="center"; g.fillText("محاكاة 20 يوم",X(n+fut/2),padT+8);
+  }
+  // candles or line
+  if(opt.line){ g.strokeStyle=C.s50; g.lineWidth=1.8; g.beginPath(); c.forEach((p,i)=>i?g.lineTo(X(i),Y(p)):g.moveTo(X(i),Y(p))); g.stroke(); }
+  else for(let i=0;i<n;i++){ const up=c[i]>=o[i], col=up?C.up:C.down; g.strokeStyle=col; g.fillStyle=col; g.lineWidth=1;
+    g.beginPath(); g.moveTo(X(i),Y(h[i])); g.lineTo(X(i),Y(l[i])); g.stroke();
+    const y1=Y(Math.max(o[i],c[i])), y2=Y(Math.min(o[i],c[i])); g.fillRect(X(i)-cw/2,y1,cw,Math.max(1,y2-y1)); }
+  // MAs
+  if(opt.mas!==false) for(const [k,col] of [["s20",C.s20],["s50",C.s50],["s200",C.s200]]){ const a=S(k); if(!a||opt.hide?.includes(k))continue; g.strokeStyle=col; g.lineWidth=1.4; g.beginPath(); let st=false; a.forEach((p,i)=>{if(p==null)return; if(!st){g.moveTo(X(i),Y(p));st=true}else g.lineTo(X(i),Y(p))}); g.stroke(); }
+  // volume
+  if(showVol){ const vm=Math.max(...v)||1; for(let i=0;i<n;i++){ g.fillStyle=c[i]>=(i?c[i-1]:o[i])?C.up:C.down; g.globalAlpha=.45; const hh=v[i]/vm*hV; g.fillRect(X(i)-cw/2,yV+hV-hh,cw,hh);} g.globalAlpha=1; g.fillStyle=C.ink3; g.textAlign="left"; g.fillText("الحجم",W-padR+6,yV+8); }
+  // RSI
+  if(showRsi){ g.strokeStyle=C.grid; for(const lv of [30,50,70]){const y=yR+(100-lv)/100*hR;g.beginPath();g.moveTo(padL,y);g.lineTo(W-padR,y);g.stroke();g.fillStyle=C.ink3;g.textAlign="left";g.fillText(lv,W-padR+6,y)}
+    g.strokeStyle=C.s200; g.lineWidth=1.3; g.beginPath(); let st=false; rsi.forEach((r,i)=>{if(r==null)return;const y=yR+(100-r)/100*hR;if(!st){g.moveTo(X(i),y);st=true}else g.lineTo(X(i),y)}); g.stroke();
+    g.fillStyle=C.ink3; g.fillText("RSI",W-padR+30,yR+8); }
+  // crosshair
+  canvas.onmouseleave=()=>{tip.style.display="none"};
+  canvas.onmousemove=e=>{ const r=canvas.getBoundingClientRect(), mx=e.clientX-r.left; const i=Math.round((mx-padL)/slot-0.5);
+    if(i<0||i>=n){tip.style.display="none";return}
+    const chg=i>0?(c[i]/c[i-1]-1)*100:null;
+    tip.innerHTML=`<div class="num">${d[i]}</div>`+(opt.line?`<div>الإغلاق ${N(c[i],2)}</div>`:`<div>فتح ${N(o[i],pd(c[i]))} · أعلى ${N(h[i],pd(c[i]))}</div><div>أدنى ${N(l[i],pd(c[i]))} · إغلاق ${N(c[i],pd(c[i]))}</div>`)+`<div>التغير ${N(chg,2,true)} · RSI ${N(rsi[i],1)}</div>`+(showVol?`<div>الحجم ${N(v[i],0)}</div>`:"");
+    tip.style.display="block"; const tx=X(i); tip.style.left=(tx>W/2? tx-tip.offsetWidth-12 : tx+12)+"px"; tip.style.top="10px"; };
+}
+
+/* ---------- market tab ---------- */
+function kpi(lab,val,sub){return `<div class="card kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub">${sub||""}</div></div>`}
+function stockLi(t, extra){ const s=D.stocks[t]; if(!s) return ""; return `<div class="li" data-t="${t}"><span class="t">${t}</span><span class="n">${esc(s.n)}</span><span class="num">${fmt(s.p,pd(s.p))}</span>${extra?extra(s):`<span class="num ${cls(s.chg)}" style="width:62px;text-align:left">${sg(s.chg)}%</span>`}</div>` }
+function renderMarket(){
+  const b=D.breadth, ix=D.index||{}, e=D.egx30;
+  $("#kpis").innerHTML =
+    kpi("EGX30 (الرسمي)", e?`<span class="num">${fmt(e.price,2)}</span>`:"-", e?`<span class="num ${cls(e.chg_pct)}">${sg(e.chg_pct)}%</span> اليوم`:"مش متاح من المصدر")
+   +kpi("أكبر 30 سهم (محسوب)", `<span class="num ${cls(ix.ytd)}">${sg(ix.ytd)}%</span>`, `من أول السنة · شهر <span class="num ${cls(ix.ret?.["1m"])}">${sg(ix.ret?.["1m"])}%</span> · ${ix.above_sma200?"فوق":"تحت"} متوسط 200`)
+   +kpi("اتساع السوق", `<span class="up num">${b.advancing}</span> <span class="muted">/</span> <span class="down num">${b.declining}</span>`, `صاعد / هابط من ${b.stocks} سهم`)
+   +kpi("فوق متوسط 50 يوم", `<span class="num">${fmt(b.above_sma50_pct,0)}%</span>`, `فوق 200 يوم: <span class="num">${fmt(b.above_sma200_pct,0)}%</span> · التداول ${big(b.total_value_egp)} ج`);
+  const mx=Math.max(...D.sectors.map(s=>Math.abs(s.chg_median||0)),0.5);
+  $("#sectors").innerHTML = D.sectors.map(s=>`<div style="display:grid;grid-template-columns:1fr 70px 70px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)">
+    <div><div>${esc(s.sector)} <span class="muted">(${s.stocks})</span></div><div class="bar"><i style="background:${(s.chg_median||0)>=0?"var(--up)":"var(--down)"};${(s.chg_median||0)>=0?"right:50%":"left:50%"};width:${Math.abs(s.chg_median||0)/mx*50}%"></i></div></div>
+    <div style="text-align:left">${N(s.chg_median,2,true)}</div><div style="text-align:left">${N(s.m1_median,1,true)}</div></div>`).join("");
+  $("#lGain").innerHTML=D.gainers.map(t=>stockLi(t)).join("");
+  $("#lLose").innerHTML=D.losers.map(t=>stockLi(t)).join("");
+  $("#lAct").innerHTML=D.most_active.map(t=>stockLi(t,s=>`<span class="num muted" style="width:62px;text-align:left">${big(s.val)}</span>`)).join("");
+  $("#lScore").innerHTML=D.top_scores.slice(0,8).map(t=>stockLi(t,s=>`<span style="width:62px;text-align:left">${scoreHtml(s.score)}</span>`)).join("");
+  const hb=$("#hitsT tbody"); const hits=D.hits.filter(h=>h.kind!=="bear");
+  hb.innerHTML = hits.length? hits.map(h=>{const f=h.history?.fwd20, bs=h.history?.base20; const s=D.stocks[h.ticker];
+    return `<tr data-t="${h.ticker}"><td><b>${h.ticker}</b> <span class="muted">${esc(s?.n||"")}</span></td><td>${setupPill(h.setup)}</td><td>${N(h.price,pd(h.price))}</td><td>${N(h.chg_pct,2,true)}</td><td>${scoreHtml(h.score)}</td>
+    <td>${f?`صعد في <b class="num">${fmt(f.win_pct,0)}%</b> من <span class="num">${f.n}</span> مرة · وسيط <span class="num ${cls(f.median)}">${sg(f.median,1)}%</span>`:'<span class="muted">مافيش تاريخ كفاية</span>'}</td>
+    <td>${bs?`<span class="num">${fmt(bs.win_pct,0)}%</span>`:"-"}</td></tr>`}).join("") : `<tr><td colspan="7" class="empty">مافيش إشارات إيجابية على آخر إغلاق.</td></tr>`;
+  bindRows(document);
+}
+function bindRows(root){ $$("[data-t]",root).forEach(el=>{ if(el.dataset.b) return; el.dataset.b=1; el.onclick=()=>openStock(el.dataset.t) }) }
+
+/* ---------- scanner tab ---------- */
+let sortK="score", sortDir=-1;
+function initScanner(){
+  const secs=[...new Set(Object.values(D.stocks).map(s=>s.sec))].sort();
+  $("#fsec").innerHTML+=secs.map(s=>`<option>${esc(s)}</option>`).join("");
+  $("#fset").innerHTML+=Object.entries(D.setups).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
+  ["fq","fsec","fset","fscore","fliq","fwl"].forEach(id=>$("#"+id).addEventListener("input",renderScanner));
+  $$("#scanT th[data-k]").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; sortDir = sortK===k ? -sortDir : (["t","n","sec"].includes(k)?1:-1); sortK=k; renderScanner(); });
+}
+function renderScanner(){
+  const q=$("#fq").value.trim().toLowerCase(), sec=$("#fsec").value, st=$("#fset").value, ms=+$("#fscore").value, liq=$("#fliq").checked, wl=$("#fwl").checked;
+  const L=new Set(D.liquid), W=new Set(D.watchlist);
+  let rows=Object.values(D.stocks).filter(s=>(!q||s.t.toLowerCase().includes(q)||s.n.toLowerCase().includes(q)||s.en.toLowerCase().includes(q))&&(!sec||s.sec===sec)&&(!st||s.setups.includes(st))&&s.score>=ms&&(!liq||L.has(s.t))&&(!wl||W.has(s.t)));
+  const val=s=>({r1m:s.ret["1m"],r3m:s.ret["3m"]})[sortK] ?? s[sortK];
+  rows.sort((a,b)=>{const x=val(a),y=val(b); if(x==null)return 1; if(y==null)return -1; return (typeof x==="string"?x.localeCompare(y,"ar"):x-y)*sortDir});
+  $("#fcount").textContent=`${rows.length} سهم`;
+  $$("#scanT th[data-k]").forEach(th=>th.textContent=th.textContent.replace(/ [▲▼]$/,"")+(th.dataset.k===sortK?(sortDir>0?" ▲":" ▼"):""));
+  $("#scanT tbody").innerHTML=rows.map(s=>`<tr data-t="${s.t}"${s.stale?' style="opacity:.55" title="مافيش تداول على آخر إغلاق"':""}><td><b>${s.t}</b></td><td>${esc(s.n)}</td><td class="muted">${esc(s.sec)}</td>
+    <td>${N(s.p,pd(s.p))}</td><td>${N(s.chg,2,true)}</td><td>${N(s.ret["1m"],1,true)}</td><td>${N(s.ret["3m"],1,true)}</td><td>${N(s.ytd,1,true)}</td>
+    <td><span class="num ${s.rsi>70?"warn":s.rsi<30?"warn":""}">${fmt(s.rsi,0)}</span></td><td>${scoreHtml(s.score)}</td><td class="muted">${big(s.aval)}</td><td>${s.setups.map(setupPill).join("")}</td></tr>`).join("") || `<tr><td colspan="12" class="empty">مافيش أسهم بالفلاتر دي.</td></tr>`;
+  bindRows($("#scanT"));
+}
+
+/* ---------- stock tab ---------- */
+let curStock=null, curRange=260;
+function initStock(){
+  $("#slist").innerHTML=Object.values(D.stocks).map(s=>`<option value="${s.t}">${esc(s.n)}</option>`).join("");
+  $("#sq").addEventListener("change",()=>{ const v=$("#sq").value.trim().toUpperCase(); const hit=D.stocks[v]||Object.values(D.stocks).find(s=>s.n.includes($("#sq").value.trim())); if(hit) openStock(hit.t); });
+  $$("[data-rng]").forEach(b=>b.onclick=()=>{curRange=+b.dataset.rng;$$("[data-rng]").forEach(x=>x.classList.toggle("on",x===b));drawStockChart()});
+}
+function openStock(t){ curStock=t; $("#sq").value=t; renderStock(); showTab("stock"); window.scrollTo({top:0}); }
+const partNames={trend:"الاتجاه",momentum:"الزخم",relative_strength:"القوة النسبية",position_52w:"الموقع من القمة",volume:"حجم التداول"};
+function renderStock(){
+  const s=D.stocks[curStock]; const V=$("#stockView");
+  if(!s){ V.innerHTML='<div class="card empty">اختار سهم من الماسح أو اكتب الرمز فوق.</div>'; return; }
+  const o=s.out, hz=o?.h;
+  const newsItems=(D.news?.stocks?.[s.t])||[];
+  V.innerHTML=`
+  <div class="stockhead"><div><div class="muted">${esc(s.sec)} · ${esc(s.en)}</div><div style="font-size:20px;font-weight:700">${s.t} — ${esc(s.n)}</div></div>
+    <div class="big num">${fmt(s.p,pd(s.p))}</div><div style="font-size:16px">${N(s.chg,2,true)}</div>
+    <div class="muted">إغلاق <span class="num">${s.date}</span>${s.stale?' · <span class="warn">مافيش تداول على آخر جلسة</span>':""}</div>
+    <div class="spacer"></div><div>${scoreHtml(s.score)} <b>${esc(s.sl)}</b></div></div>
+  <div class="grid g21">
+    <div class="card"><div class="chartbox"><canvas id="stChart" height="470"></canvas><div class="tip"></div></div>
+      <div class="legend"><span><i style="background:var(--s20)"></i>متوسط 20</span><span><i style="background:var(--s50)"></i>متوسط 50</span><span><i style="background:var(--s200)"></i>متوسط 200</span><span><i style="background:var(--up);height:1px;border-top:1px dashed var(--up)"></i>دعم</span><span><i style="background:var(--down)"></i>مقاومة</span>${o?'<span><i style="background:var(--fan);opacity:.4;height:8px"></i>نطاق المحاكاة (50% و 90%)</span>':""}</div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>الأداء</h3><div class="kv">
+        <div>أسبوع</div><div>${N(s.ret["1w"],2,true)}</div><div>شهر</div><div>${N(s.ret["1m"],2,true)}</div><div>3 شهور</div><div>${N(s.ret["3m"],2,true)}</div>
+        <div>6 شهور</div><div>${N(s.ret["6m"],2,true)}</div><div>سنة</div><div>${N(s.ret["1y"],2,true)}</div><div>من أول السنة</div><div>${N(s.ytd,2,true)}</div>
+        <div>مدى 52 أسبوع</div><div>${N(s.lo52,pd(s.lo52))} – ${N(s.hi52,pd(s.hi52))}</div><div>البعد عن القمة</div><div>${N((s.p/s.hi52-1)*100,1,true)}</div></div></div>
+      <div class="card"><h3>المؤشرات الفنية</h3><div class="kv">
+        <div>RSI 14</div><div>${N(s.rsi,1)} ${s.rsi>70?'<span class="pill warn">تشبع شرائي</span>':s.rsi<30?'<span class="pill warn">تشبع بيعي</span>':""}</div>
+        <div>MACD / الإشارة</div><div>${N(s.macd,3)} / ${N(s.macds,3)}</div>
+        <div>متوسط 20 / 50 / 200</div><div>${N(s.s20,pd(s.p))} / ${N(s.s50,pd(s.p))} / ${N(s.s200,pd(s.p))}</div>
+        <div>ATR 14</div><div>${N(s.atr,pd(s.p))} (${NP(s.atrp,2)})</div><div>التذبذب السنوي</div><div>${NP(s.va,1)}</div>
+        <div>حجم اليوم / متوسط 20</div><div>×${N(s.vr,2)}</div><div>متوسط قيمة التداول</div><div>${big(s.aval)} ج</div>
+        <div>الدعوم</div><div>${s.lv.support.map(x=>N(x,pd(x))).join(" · ")||"-"}</div><div>المقاومات</div><div>${s.lv.resistance.map(x=>N(x,pd(x))).join(" · ")||"-"}</div></div></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>التقييم الفني <span class="sub">${s.score}/100</span></h3>
+      ${Object.entries(s.sp).map(([k,[v,m]])=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${partNames[k]}</span><span class="num muted">${v}/${m}</span></div><div class="bar"><i style="right:0;width:${v/m*100}%;background:var(--accent)"></i></div></div>`).join("")}
+      <div class="note">القوة النسبية = ترتيب أداء 3 شهور مقارنة بكل الأسهم (${s.rs==null?"-":s.rs}/100).</div></div>
+    <div class="card"><h3>النظرة الاحتمالية <span class="sub">${o?`${o.paths} مسار · seed ${o.seed}`:""}</span></h3>
+      ${hz?`<table><thead><tr><th>بعد</th><th>الوسيط</th><th>50% من المسارات</th><th>فرصة أعلى</th></tr></thead><tbody>
+      ${[["5","أسبوع"],["20","شهر"],["60","3 شهور"]].map(([k,lab])=>{const z=hz[k];return `<tr style="cursor:default"><td>${lab}</td><td>${N(z.p50,pd(z.p50))}</td><td>${N(z.p25,pd(z.p25))} – ${N(z.p75,pd(z.p75))}</td><td>${NP(z.up_pct,0)}</td></tr>`}).join("")}</tbody></table>
+      <div class="note">90% من المسارات بعد شهر بين ${N(hz["20"].p5,pd(s.p))} و ${N(hz["20"].p95,pd(s.p))}. المحاكاة بتعيد خلط تحركات السهم اليومية في آخر ${o.lb} يوم؛ لو السنة كانت صاعدة بقوة النتيجة هتميل للصعود. مش توقع.</div>`:'<div class="empty">بيانات قليلة.</div>'}</div>
+    <div class="card"><h3>الإشارات الحالية</h3>
+      ${s.setups.length?s.setups.map(k=>{const h=s.hist[k];const f=h?.fwd20,b=h?.base20;return `<div style="margin-bottom:10px">${setupPill(k)}<div class="note" style="margin-top:4px">${f&&b?`حصلت <span class="num">${f.n}</span> مرة في آخر سنتين. بعد 20 يوم: صعد في <b class="num">${fmt(f.win_pct,0)}%</b> من المرات (وسيط <span class="num ${cls(f.median)}">${sg(f.median,1)}%</span>، أسوأ <span class="num down">${sg(f.worst,1)}%</span>). أي يوم عادي: <span class="num">${fmt(b.win_pct,0)}%</span>.${f.n<10?' <span class="warn">عدد المرات قليل، النتيجة مش موثوقة.</span>':""}`:"مافيش تاريخ كفاية للإشارة دي."}</div></div>`}).join(""):'<div class="muted">مافيش إشارات على آخر إغلاق.</div>'}</div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card calc"><h3>حاسبة الصفقة <span class="sub">شراء، بالجنيه</span></h3>
+      <div class="row">
+        <label>رأس المال<input id="cCap" type="number" value="${D.config.capital_egp}"></label>
+        <label>المخاطرة %<input id="cRisk" type="number" step="0.1" value="${D.config.risk_per_trade_pct}"></label>
+        <label>الوقف<select id="cStop"><option value="atr">2 × ATR</option><option value="ma50">تحت متوسط 50</option><option value="support">تحت أقرب دعم</option><option value="price">سعر محدد</option></select></label>
+        <label>سعر الوقف<input id="cStopP" type="number" step="0.01" placeholder="لو اخترت سعر محدد"></label>
+      </div><div id="cOut" style="margin-top:10px"></div></div>
+    <div class="card"><h3>أخبار ${esc(s.n)} <span class="sub">${D.news?"آخر تحديث للأخبار":"شغّل egx.py news لجلب الأخبار"}</span></h3>
+      ${newsItems.length?newsItems.map(newsHtml).join(""):'<div class="muted">مافيش أخبار محفوظة للسهم ده. شغّل: egx.py news '+s.t+' ثم egx.py dashboard</div>'}</div>
+  </div>`;
+  ["cCap","cRisk","cStop","cStopP"].forEach(id=>$("#"+id).addEventListener("input",calc)); calc();
+  drawStockChart();
+}
+function drawStockChart(){ const s=D.stocks[curStock]; const cv=$("#stChart"); if(!s||!cv||curTab!=="stock")return;
+  drawChart(cv,s.chart,{range:curRange,bands:s.out?.bands,levels:s.lv}); }
+function calc(){
+  const s=D.stocks[curStock], cap=+$("#cCap").value, risk=+$("#cRisk").value, rule=$("#cStop").value, fee=D.config.fee_pct, maxp=D.config.max_position_pct;
+  let stop, why;
+  if(rule==="price"){stop=+$("#cStopP").value;why="سعرك"}
+  else if(rule==="ma50"&&s.s50&&s.s50<s.p){stop=s.s50*.99;why="تحت متوسط 50 بـ 1%"}
+  else if(rule==="support"&&s.lv.support.length){stop=s.lv.support[0]*.99;why="تحت أقرب دعم بـ 1%"}
+  else {stop=s.p-2*(s.atr||0);why="2 × ATR"}
+  stop=Math.floor(stop*1000)/1000;
+  if(!(stop>0&&stop<s.p)){$("#cOut").innerHTML='<div class="warn">الوقف لازم يكون تحت السعر الحالي.</div>';return}
+  const rps=s.p-stop, byRisk=Math.floor(cap*risk/100/(rps+s.p*fee/100*2)), byCap=Math.floor(cap*maxp/100/(s.p*(1+fee/100))), sh=Math.max(0,Math.min(byRisk,byCap));
+  const cost=sh*s.p*(1+fee/100), loss=sh*rps+cost*fee/100;
+  $("#cOut").innerHTML=`<div class="kv"><div>الدخول</div><div>${N(s.p,pd(s.p))}</div><div>وقف الخسارة</div><div>${N(stop,pd(s.p))} <span class="muted">(${why}، ${fmt(rps/s.p*100,2)}%)</span></div>
+    <div>أهداف 1R / 2R / 3R</div><div>${[1,2,3].map(r=>N(s.p+r*rps,pd(s.p))).join(" / ")}</div>
+    <div>الكمية</div><div><b class="num">${fmt(sh,0)}</b> سهم <span class="muted">(محدودة بـ ${byRisk<=byCap?"المخاطرة":"أقصى حجم للمركز "+maxp+"%"})</span></div>
+    <div>التكلفة</div><div>${N(cost,0)} ج شامل عمولة ${fee}%</div><div>أقصى خسارة عند الوقف</div><div class="down">≈ ${N(loss,0)} ج</div></div>
+    <div class="note">الوقف خطة مش ضمان: في فجوة سعرية ممكن ينفذ أسوأ. النظام مش بينفذ أوامر؛ التنفيذ من تطبيق السمسار بقرارك.</div>`;
+}
+
+/* ---------- portfolio ---------- */
+function renderPortfolio(){
+  const p=D.portfolio, V=$("#pfView");
+  if(!p||(!p.rows.length&&!p.cash)){ V.innerHTML=`<div class="card empty">المحفظة فاضية.<br>سجّل عملياتك من Claude (مثلاً: «اشتريت 100 سهم COMI بسعر 125») أو من الأوامر:<br><code>egx.py portfolio deposit --amount 100000</code><br><code>egx.py portfolio buy COMI --qty 100 --price 125</code><br>وبعدين <code>egx.py dashboard</code>.</div>`; return; }
+  V.innerHTML=`<div class="grid g4">${kpi("إجمالي المحفظة",`<span class="num">${fmt(p.equity,0)}</span> ج`,`كاش ${N(p.cash,0)} · أسهم ${N(p.market_value,0)}`)}
+    ${kpi("ربح/خسارة غير محققة",`<span class="num ${cls(p.unrealized)}">${sg(p.unrealized,0)}</span> ج`,`${N(p.unrealized_pct,2,true)} على التكلفة`)}
+    ${kpi("ربح/خسارة محققة",`<span class="num ${cls(p.realized)}">${sg(p.realized,0)}</span> ج`,`توزيعات ${N(p.dividends,0)} ج`)}
+    ${kpi("عدد المراكز",`<span class="num">${p.rows.length}</span>`,`${p.transactions} عملية مسجلة`)}</div>
+  <div class="grid g21" style="margin-top:12px"><div class="card"><h3>المراكز</h3><div class="tscroll"><table><thead><tr><th>السهم</th><th>الكمية</th><th>متوسط التكلفة</th><th>السعر</th><th>القيمة</th><th>ربح/خسارة</th><th>الوزن</th><th>تنبيه فني</th></tr></thead><tbody>
+    ${p.rows.map(r=>{const s=D.stocks[r.ticker]||{};const bad=(s.setups||[]).filter(k=>["bear","warn"].includes(D.setups[k]?.[1]));return `<tr data-t="${r.ticker}"><td><b>${r.ticker}</b> <span class="muted">${esc(s.n||"")}</span></td><td class="num">${fmt(r.qty,0)}</td><td>${N(r.avg_cost,pd(r.avg_cost))}</td><td>${N(r.price,pd(r.price||1))} ${N(s.chg,2,true)}</td><td>${N(r.value,0)}</td><td><span class="num ${cls(r.pnl)}">${sg(r.pnl,0)}</span> ${N(r.pnl_pct,1,true)}</td><td>${NP(r.weight_pct,1)}</td><td>${bad.map(setupPill).join("")||'<span class="muted">-</span>'}</td></tr>`}).join("")}</tbody></table></div></div>
+    <div class="card"><h3>التوزيع القطاعي</h3>${Object.entries(p.by_sector).map(([k,v])=>`<div style="margin:7px 0"><div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><span class="num muted">${fmt(v/p.equity*100,1)}%</span></div><div class="bar"><i style="right:0;width:${v/p.equity*100}%;background:var(--accent)"></i></div></div>`).join("")}
+      <div style="margin:7px 0"><div style="display:flex;justify-content:space-between"><span>كاش</span><span class="num muted">${fmt(p.cash/p.equity*100,1)}%</span></div><div class="bar"><i style="right:0;width:${Math.max(0,p.cash/p.equity*100)}%;background:var(--ink3)"></i></div></div></div></div>`;
+  bindRows(V);
+}
+
+/* ---------- alerts ---------- */
+function renderAlerts(){
+  const rules=D.alerts?.rules||[], V=$("#alView");
+  V.innerHTML=`<div class="card"><h3>قواعد التنبيه <span class="sub">بتتفحص مع كل تحديث للبيانات، والتنبيه بيوصلك في الملخص اليومي على تطبيق Claude</span></h3>
+  ${rules.length?`<table><thead><tr><th>السهم</th><th>النوع</th><th>القيمة</th><th>الحالة</th><th>آخر مرة اتحقق</th><th>ملاحظة</th><th>السعر الحالي</th></tr></thead><tbody>
+  ${rules.map(r=>{const s=D.stocks[r.ticker]||{};return `<tr data-t="${r.ticker}"><td><b>${r.ticker}</b> <span class="muted">${esc(s.n||"")}</span></td><td>${esc(D.alert_types[r.type]||r.type)}</td><td class="num">${esc(r.value??"")}</td><td>${r.active===false?'<span class="pill">متوقف</span>':'<span class="pill bull">مفعّل</span>'}</td><td class="num muted">${esc(r.last_fired||"-")}</td><td class="muted">${esc(r.note||"")}</td><td>${N(s.p,pd(s.p||1))}</td></tr>`}).join("")}</tbody></table>`
+  :`<div class="empty">مافيش تنبيهات. اطلب من Claude مثلاً: «نبّهني لو COMI عدّى 130» أو<br><code>egx.py alerts add COMI --type above --value 130</code></div>`}</div>`;
+  bindRows(V);
+}
+
+/* ---------- news ---------- */
+function newsHtml(it){ return `<div class="newsitem"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a><div class="meta">${esc(it.source)} · <span class="num">${esc((it.time||"").slice(0,16).replace("T"," "))}</span> ${(it.tags||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div></div>` }
+function renderNews(){
+  const n=D.news, V=$("#newsView");
+  if(!n){ V.innerHTML='<div class="card empty">مافيش أخبار محفوظة. شغّل: egx.py news ثم egx.py dashboard</div>'; return; }
+  const st=Object.entries(n.stocks||{}).filter(([t,v])=>v.length);
+  V.innerHTML=`<div class="grid g2"><div class="card"><h3>السوق والاقتصاد</h3>${(n.market||[]).slice(0,25).map(newsHtml).join("")||'<div class="muted">-</div>'}</div>
+    <div class="card"><h3>أخبار الشركات</h3>${st.map(([t,v])=>`<div style="margin-bottom:12px"><div data-t="${t}" style="cursor:pointer;font-weight:600">${t} — ${esc(D.stocks[t]?.n||"")}</div>${v.slice(0,4).map(newsHtml).join("")}</div>`).join("")||'<div class="muted">-</div>'}</div></div>
+    <div class="note">العناوين خيوط مش حقائق: افتح الخبر قبل ما تبني عليه قرار. المصدر: Google News.</div>`;
+  bindRows(V);
+}
+
+/* ---------- boot ---------- */
+function redrawAll(){
+  if(curTab==="market"&&D.index_chart) drawChart($("#idxChart"),D.index_chart,{line:true,rsi:false,vol:false,hide:["s20"]});
+  if(curTab==="stock") drawStockChart();
+}
+renderMarket(); initScanner(); renderScanner(); initStock(); renderPortfolio(); renderAlerts(); renderNews();
+const h=location.hash.slice(1).split("/");
+if(h[0]==="stock"&&D.stocks[h[1]]) openStock(h[1]); else { curStock=D.top_scores[0]; renderStock(); showTab(["market","scanner","stock","portfolio","alerts","news"].includes(h[0])?h[0]:"market"); }
+let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redrawAll,120)});
+addEventListener("hashchange",()=>{ const [t,s]=location.hash.slice(1).split("/"); if(t==="stock"&&D.stocks[s]){ if(s!==curStock) openStock(s); } else if(t&&t!==curTab&&$("#tab-"+t)) showTab(t); });
+</script>
+</body>
+</html>

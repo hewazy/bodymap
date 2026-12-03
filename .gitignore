@@ -1,3 +1,9 @@
 
 # trader skills: local scan results, config and state
 trader/
+
+# EGX system: downloaded data, personal files and the built dashboard
+egx/data/
+egx/user/
+egx/dashboard/index.html
+__pycache__/
