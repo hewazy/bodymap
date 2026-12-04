@@ -18,7 +18,12 @@ except Exception:  # pragma: no cover - tzdata missing
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # egx/
 DATA_DIR = os.environ.get("EGX_DATA_DIR") or os.path.join(ROOT, "data")
-USER_DIR = os.environ.get("EGX_USER_DIR") or os.path.join(ROOT, "user")
+# Personal files (portfolio, alerts, config). Priority: EGX_USER_DIR, then a
+# private "egx-data" git checkout next to this repo (kept across cloud
+# sessions), then egx/user/ (git-ignored, local only).
+_SIBLING = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "egx-data")
+USER_DIR = os.environ.get("EGX_USER_DIR") or (
+    _SIBLING if os.path.isdir(os.path.join(_SIBLING, ".git")) else os.path.join(ROOT, "user"))
 BARS_DIR = os.path.join(DATA_DIR, "bars")
 
 UA = "Mozilla/5.0 (compatible; egx-system/1.0)"

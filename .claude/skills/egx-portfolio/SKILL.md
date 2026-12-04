@@ -11,8 +11,14 @@ argument-hint: "[buy|sell|dividend|deposit|withdraw|history] | alerts ..."
 
 # egx-portfolio
 
-الملفات الشخصية في `egx/user/` (portfolio.json, alerts.json, config.json) ومتتجاهلة في git، لأن
-المستودع **عام**. ماتعملش لها commit أبدًا ولا تنقلها لمكان متتبّع.
+الملفات الشخصية (portfolio.json, alerts.json, config.json) في المستودع **الخاص** `hewazy/egx-data`،
+متنسخ جنب bodymap في `../egx-data`. النظام بيلاقيه تلقائيًا.
+
+**في أول الجلسة:** لو `../egx-data` مش موجود، ضيفه بـ add_repo (owner hewazy, repo egx-data,
+access push) وانسخه للمسار اللي الأداة بتقوله، ويكون جنب bodymap. بعدين شغّل `python3 egx/egx.py sync pull`.
+**بعد أي تعديل** (عملية، تنبيه، إعداد): `python3 egx/egx.py sync push`.
+
+المستودع bodymap **عام**: ماتحطش المحفظة أو أي ملف شخصي فيه أبدًا.
 
 ## المحفظة
 
@@ -49,7 +55,7 @@ python3 egx/egx.py alerts check                                 # على آخر 
 في الملخص اليومي (`/egx-brief`) اللي المهمة المجدولة بتبعته كإشعار على تطبيق Claude. قول ده للمستخدم.
 تنبيهات above/below بتتقفل بعد ما تتحقق لحد `rearm`.
 
-## ملحوظة مهمة عن الحفظ
+## ملحوظة عن الحفظ
 
-الجلسات السحابية مؤقتة: ملفات `egx/user/` بتضيع لما الجلسة تخلص، إلا لو المستخدم اختار مكان حفظ دائم
-(مثلاً مستودع خاص). لو ده مش متظبط، فكّر المستخدم مرة واحدة.
+لو المستودع الخاص مش متاح (add_repo اترفض)، الملفات هتتحفظ في `egx/user/` محليًا وهتضيع مع
+نهاية الجلسة. قول ده للمستخدم صراحةً.

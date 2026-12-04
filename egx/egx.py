@@ -438,6 +438,33 @@ def cmd_dashboard(a, cfg):
     return 0
 
 
+def cmd_sync(a, cfg):
+    """Pull, then commit and push the private data repo (if USER_DIR is one)."""
+    import subprocess
+    d = common.USER_DIR
+    if not os.path.isdir(os.path.join(d, ".git")):
+        p("ملفاتك محلية في %s ومش في مستودع git، فمافيش مزامنة." % d)
+        return 1
+    g = lambda *args: subprocess.run(["git", "-C", d, *args], capture_output=True, text=True)
+    has_remote_main = g("ls-remote", "--heads", "origin", "main").stdout.strip()
+    if has_remote_main and a.direction in ("pull", "both"):
+        r = g("pull", "--rebase", "--autostash", "origin", "main")
+        p("سحب: " + ("تم" if r.returncode == 0 else r.stderr.strip()[-200:]))
+    if a.direction in ("push", "both"):
+        g("add", "-A")
+        if g("diff", "--cached", "--quiet").returncode == 0:
+            p("مافيش تغييرات تتحفظ.")
+            return 0
+        msg = a.message or "تحديث بيانات EGX " + common.now_cairo().strftime("%Y-%m-%d %H:%M")
+        r = g("commit", "-q", "-m", msg)
+        if r.returncode:
+            raise SystemExit(r.stderr.strip())
+        r = g("push", "-u", "origin", "HEAD:main")
+        p("حفظ في المستودع الخاص: " + ("تم" if r.returncode == 0 else r.stderr.strip()[-200:]))
+        return r.returncode
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="egx.py", description="نظام البورصة المصرية")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -459,6 +486,8 @@ def main(argv=None):
     s.add_argument("ticker", nargs="?"); s.add_argument("--type"); s.add_argument("--value"); s.add_argument("--note")
     s = sub.add_parser("brief"); s.add_argument("--no-news", action="store_true")
     s = sub.add_parser("dashboard"); s.add_argument("--out")
+    s = sub.add_parser("sync"); s.add_argument("direction", nargs="?", default="both", choices=["pull", "push", "both"])
+    s.add_argument("--message")
     a = ap.parse_args(argv)
     cfg = common.load_config()
     try:
